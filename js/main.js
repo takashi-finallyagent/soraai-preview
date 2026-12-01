@@ -387,27 +387,14 @@
     function toggleNav() {
       isOpen = !isOpen;
       toggle.classList.toggle('nav-open', isOpen);
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       overlay.classList.toggle('active', isOpen);
       document.body.style.overflow = isOpen ? 'hidden' : '';
     }
 
     if (toggle) toggle.addEventListener('click', toggleNav);
     links.forEach(link => link.addEventListener('click', () => { if (isOpen) toggleNav(); }));
-
-    if (header) {
-      ScrollTrigger.create({
-        start: 80,
-        onUpdate: (self) => {
-          if (self.scroll() > 80) {
-            header.style.backgroundColor = 'rgba(26, 110, 168, 0.88)';
-            header.style.backdropFilter  = 'blur(14px)';
-          } else {
-            header.style.backgroundColor = 'transparent';
-            header.style.backdropFilter  = 'none';
-          }
-        }
-      });
-    }
+    // ヘッダー背景は .scrolled クラス（initHeaderScroll）と CSS で切り替える
   }
 
   // ── Side Navigation (PC — Vertical Scroll-Connected) ──
@@ -476,13 +463,18 @@
 
   // ── Smooth scroll for anchor links ──
   function initSmoothScroll() {
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    // "#id" と、同じページを指す "/#id" の両方をスムーズスクロールにする
+    document.querySelectorAll('a[href*="#"]').forEach(anchor => {
       anchor.addEventListener('click', function (e) {
         const href = this.getAttribute('href');
         if (href === '#') return;
+        const url = new URL(href, window.location.href);
+        if (url.pathname !== window.location.pathname || !url.hash) return;
+        const target = document.querySelector(url.hash);
+        if (!target) return;
         e.preventDefault();
-        const target = document.querySelector(href);
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', url.hash);
       });
     });
   }
@@ -518,7 +510,7 @@
     initFooterWave();
   }
 
-  // Wait for loading screen to finish
+  // Wait for loading screen to finish（ローディング画面はトップのみ）
   window.addEventListener('loadingComplete', () => {
     initHeroAnimations();
   });

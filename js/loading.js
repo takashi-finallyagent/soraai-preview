@@ -4,6 +4,9 @@
    ============================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
+  // ローディング画面はトップページのみ
+  if (!document.getElementById('loading-screen')) return;
+
   const paths    = document.querySelectorAll('.logo-path');
   const dot      = document.querySelector('.logo-dot');
   const logoText = document.querySelector('.logo-text');
