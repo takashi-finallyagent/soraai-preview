@@ -989,7 +989,7 @@
   <script>
   /* ── アクセス計測 ── */
   (function() {
-    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return; // ローカル確認時は計測しない
+    if (/^(localhost|127\.0\.0\.1|.+\.github\.io)$/.test(location.hostname)) return; // ローカル確認時は計測しない
     try {
       fetch('/api.php', {
         method: 'POST',
