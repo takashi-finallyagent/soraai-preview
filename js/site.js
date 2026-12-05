@@ -118,23 +118,26 @@
       var round = form.querySelector('[name="trip"]:checked').value === 'round';
       var leg = parseInt(form.leg.value, 10) || 0;
       var escort = parseInt(form.escort.value, 10) || 0;
-      // 看護師の同乗は、付き添う区間（行きだけ／院内・帰りまで等）で変わるため、時間を直接選んでもらう
-      var nurseMin = parseInt(form.nurse.value, 10) || 0;
+      var nurse = form.nurse.checked;
       var disc = form.discount.checked;
 
       var legs = round ? 2 : 1;
-      var fareUnit = disc ? Math.round(FARE * DISCOUNT) : FARE;
-      var fareOne = slots(leg, 30) * fareUnit;
-      var fare = fareOne * legs;
+      var fareOne = slots(leg, 30) * FARE;
+      var fareFull = fareOne * legs;
+      // 障害者割引：運賃の1割引、10円未満切り捨て（2026-12 クライアント回答）
+      var fare = disc ? Math.floor(fareFull * DISCOUNT / 10) * 10 : fareFull;
       var esc = slots(escort, 15) * ESCORT;
+      // 看護師の同乗：運賃と同じく、お迎え先への到着から送迎終了までの30分ごと（2026-12 クライアント回答）
+      var nurseMin = nurse ? leg * legs + escort : 0;
       var nur = slots(nurseMin, 30) * NURSE;
       var total = fare + esc + nur;
 
       var rows = [];
       rows.push(['運賃（' + (round ? '行き・帰り 各' : '片道 ') + leg + '分' + (disc ? '・1割引' : '') + '）', fare]);
-      if (round) rows[0][2] = yen(fareOne) + ' × 2';
+      if (round) rows[0][2] = yen(fareOne) + ' × 2' + (disc ? '（' + yen(fareFull) + ' の1割引）' : '');
+      else if (disc) rows[0][2] = yen(fareFull) + ' の1割引';
       if (escort) rows.push(['院内の付き添い・代行（' + escort + '分）', esc]);
-      if (nurseMin) rows.push(['看護師の同乗（' + nurseMin + '分）', nur]);
+      if (nurse) rows.push(['看護師の同乗（約' + nurseMin + '分）', nur]);
 
       var out = document.getElementById('fare-sim-rows');
       out.innerHTML = rows.map(function (r) {

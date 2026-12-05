@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>介護タクシー 宇都宮｜そらあいケアタクシー（訪問看護ステーション運営・看護師同乗可）</title>
-  <meta name="description" content="宇都宮市の介護タクシー「そらあいケアタクシー」。訪問看護ステーションsora.aiが運営し、看護師の同乗にも対応。車いすのまま乗車でき、付き添いのご家族1名は無料。運賃は距離ではなく時間で計算し、30分ごと4,140円。通院・退院・買い物・冠婚葬祭・一時帰宅に。土日も営業。TEL 070-1376-1890">
+  <meta name="description" content="宇都宮市の介護タクシー「そらあいケアタクシー」。訪問看護ステーションsora.aiが運営し、看護師の同乗にも対応。車いすのまま乗車でき、付き添いのご家族1名は無料。運賃は距離ではなく時間で計算し、30分ごと4,140円。通院・退院・買い物・冠婚葬祭・一時帰宅に。受付 月〜金 9:00〜17:00。TEL 070-1376-1890">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://soraai.co.jp/kaigo-taxi/">
 
@@ -36,6 +36,11 @@
         "image": "https://soraai.co.jp/images/taxi-vehicle-now.jpg",
         "priceRange": "¥4,140〜",
         "paymentAccepted": "現金",
+        "openingHoursSpecification": [{
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+          "opens": "09:00", "closes": "17:00"
+        }],
         "currenciesAccepted": "JPY",
         "address": {
           "@type": "PostalAddress",
@@ -72,11 +77,12 @@
       {
         "@type": "FAQPage",
         "mainEntity": [
-          { "@type": "Question", "name": "介護保険は使えますか？", "acceptedAnswer": { "@type": "Answer", "text": "介護保険の適用外のサービスです。料金は全額自己負担となります。身体障害者手帳または療育手帳をお持ちの方は、運賃が1割引になります。" } },
+          { "@type": "Question", "name": "介護保険は使えますか？", "acceptedAnswer": { "@type": "Answer", "text": "介護保険の適用外のサービスです。料金は全額自己負担となります。身体障害者手帳または療育手帳をお持ちの方は、運賃が1割引（10円未満切り捨て）になります。" } },
           { "@type": "Question", "name": "付き添いの家族も一緒に乗れますか？", "acceptedAnswer": { "@type": "Answer", "text": "付き添いのご家族は、お一人まで無料で同乗いただけます。" } },
           { "@type": "Question", "name": "遠くの病院でも料金は高くなりませんか？", "acceptedAnswer": { "@type": "Answer", "text": "運賃は距離ではなく時間で決まります。30分ごとに一律4,140円で、同じ時間枠であれば距離が長くても運賃は同じです。高速道路・有料駐車場を利用した場合の通行料・駐車料金は実費をご負担いただきます。" } },
           { "@type": "Question", "name": "ケアマネジャーや病院から予約できますか？", "acceptedAnswer": { "@type": "Answer", "text": "はい。ご本人のほか、ご家族、ケアマネジャーさん、病院・施設のご担当者からもご予約いただけます。お見積もりだけでもお気軽にご相談ください。" } },
-          { "@type": "Question", "name": "看護師に同乗してもらえますか？", "acceptedAnswer": { "@type": "Answer", "text": "訪問看護ステーションが運営しているため、看護師の同乗をご相談いただけます。料金は30分ごと4,000円（運賃別）です。事前にご相談・ご予約ください。" } }
+          { "@type": "Question", "name": "看護師に同乗してもらえますか？", "acceptedAnswer": { "@type": "Answer", "text": "訪問看護ステーションが運営しているため、看護師の同乗をご相談いただけます。料金は、お迎え先への到着から送迎終了まで30分ごと4,000円（運賃別）です。事前にご相談・ご予約ください。" } },
+          { "@type": "Question", "name": "土日も利用できますか？", "acceptedAnswer": { "@type": "Answer", "text": "土日は運休しています。運行とお電話の受付は、月曜日〜金曜日（9:00〜17:00）です。" } }
         ]
       }
     ]
@@ -121,8 +127,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
-  <link rel="stylesheet" href="/soraai-preview/css/style.css?v=20261201d">
-  <link rel="stylesheet" href="/soraai-preview/css/renewal.css?v=20261201d">
+  <link rel="stylesheet" href="/soraai-preview/css/style.css?v=20261205a">
+  <link rel="stylesheet" href="/soraai-preview/css/renewal.css?v=20261205a">
 
 
 </head>
@@ -201,7 +207,6 @@
             <li>車いす対応</li>
             <li>ご家族1名 同乗無料</li>
             <li>看護師の同乗も可</li>
-            <li>土日も営業</li>
           </ul>
 
           <div class="mt-8 flex flex-col sm:flex-row gap-3 sm:items-stretch">
@@ -215,13 +220,13 @@
             </a>
             <a href="#price" class="ghost-button">料金を見る</a>
           </div>
-          <p class="t-note mt-3">運行は土日も行っています。<span class="tbd" data-tbd="土日・祝日の電話受付時間／年末年始の営業">土日・祝日の受付時間、年末年始の営業</span></p>
+          <p class="t-note mt-3">土日は運休です。<span class="tbd" data-tbd="祝日・年末年始の運行と電話受付">祝日・年末年始の扱い</span></p>
         </div>
 
         <div class="lg:col-span-6">
           <figure class="t-hero-figure">
             <img src="/soraai-preview/images/taxi-vehicle-now.jpg" alt="そらあいケアタクシーの車いす対応車両（スロープ付き）" width="1222" height="646" class="rounded-md" fetchpriority="high">
-            <figcaption class="t-note mt-2 text-right"><span class="tbd" data-tbd="車両写真：実車の写真に差し替え">パンフレットの画像を仮置き。実車の写真に差し替え</span></figcaption>
+            <figcaption class="t-note mt-2 text-right"><span class="tbd" data-tbd="車両写真：レジアスエースの写真に差し替え（12月中旬納車後）">レジアスエースの写真に差し替え</span></figcaption>
           </figure>
           <!-- 道のり線：自宅 → 病院 -->
           <div class="mt-4 bg-white/80 rounded-md px-4 pt-3 pb-4 border border-[rgba(46,106,78,0.15)]">
@@ -390,9 +395,9 @@
           </div>
           <p class="t-note mt-3">お迎え先への到着から送迎終了まで計算します。ご希望による待機時間も含みます。</p>
           <div class="mt-5 p-4 rounded-md bg-white border border-[rgba(46,106,78,0.18)]">
-            <p class="font-medium text-[var(--leaf-deep)]">障害者割引：運賃1割引</p>
+            <p class="font-medium text-[var(--leaf-deep)]">障害者割引：運賃1割引（10円未満切り捨て）</p>
             <p class="t-note mt-1">身体障害者手帳または療育手帳をご提示ください。付き添い・看護師同乗・機材使用料は対象外です。
-              <span class="tbd" data-tbd="障害者割引の対象手帳（精神障害者保健福祉手帳を含むか）／割引後の端数処理">精神障害者保健福祉手帳の扱い・端数処理</span></p>
+              <span class="tbd" data-tbd="障害者割引の対象手帳（精神障害者保健福祉手帳を含むか）">精神障害者保健福祉手帳の扱い</span></p>
           </div>
         </div>
 
@@ -403,11 +408,11 @@
               <thead><tr><th scope="col">内容</th><th scope="col" class="text-right">料金</th></tr></thead>
               <tbody>
                 <tr><td>付き添い・代行<span class="sub">乗車前後の移乗・身支度、院内の付き添い、買い物代行など</span></td><td class="yen">500<small>円／15分</small></td></tr>
-                <tr><td>看護師の同乗<span class="sub">看護師が付き添う時間で計算
-                  <span class="tbd" data-tbd="看護師同乗の時間の数え方（例：行きだけ同乗する場合／院内・帰りまで付き添う場合）">時間の数え方</span></span></td><td class="yen">4,000<small>円／30分</small></td></tr>
+                <tr><td>看護師の同乗<span class="sub">お迎え先への到着から送迎終了まで計算</span></td><td class="yen">4,000<small>円／30分</small></td></tr>
                 <tr><td>車いすの使用</td><td class="free">無料</td></tr>
                 <tr><td>車いすの乗降・固定、簡単な歩行介助</td><td class="free">無料</td></tr>
-                <tr><td>ストレッチャーの使用<span class="sub">2027年4月から対応予定（現在は承っておりません）</span></td><td class="yen">2,000<small>円／片道</small></td></tr>
+                <tr><td>ストレッチャーの使用<span class="sub">ストレッチャー対応車両の導入後に開始予定（現在は承っておりません）
+                  <span class="tbd" data-tbd="ストレッチャー送迎の開始時期（レジアスエース納車後すぐか、2027年4月か）">開始時期</span></span></td><td class="yen">2,000<small>円／片道</small></td></tr>
               </tbody>
             </table>
           </div>
@@ -445,7 +450,7 @@
         </div>
         <div class="p-5 rounded-md bg-[var(--apricot)] self-start">
           <p class="font-medium text-[var(--apricot-deep)]">2027年4月から運賃を変更する予定です</p>
-          <p class="t-note mt-1 !text-[rgba(27,43,38,0.8)]">詳細は決まり次第ご案内します。あわせて、車両をキャラバンに変更し、ストレッチャーでの送迎に対応する予定です。</p>
+          <p class="t-note mt-1 !text-[rgba(27,43,38,0.8)]">詳細は決まり次第ご案内します。</p>
         </div>
       </div>
     </div>
@@ -565,20 +570,8 @@
                 <option value="180">180分</option>
               </select>
             </label>
-            <label class="fs-field">
-              <span>看護師が付き添う時間<small class="fs-sub">行きだけ・院内まで・帰りまでなど、付き添う区間によって変わります</small></span>
-              <select name="nurse" class="fs-select">
-                <option value="0" selected>なし</option>
-                <option value="30">30分</option>
-                <option value="60">60分</option>
-                <option value="90">90分</option>
-                <option value="120">120分</option>
-                <option value="150">150分</option>
-                <option value="180">180分</option>
-                <option value="240">240分</option>
-              </select>
-            </label>
-            <label class="fs-check"><input type="checkbox" name="discount"><span>障害者割引（運賃1割引）<small>身体障害者手帳・療育手帳をお持ちの方</small></span></label>
+            <label class="fs-check"><input type="checkbox" name="nurse"><span>看護師の同乗<small>お迎え先への到着から送迎終了までの時間で計算します</small></span></label>
+            <label class="fs-check"><input type="checkbox" name="discount"><span>障害者割引（運賃1割引・10円未満切り捨て）<small>身体障害者手帳・療育手帳をお持ちの方</small></span></label>
           </form>
 
           <div class="fare-sim-result" aria-live="polite">
@@ -588,7 +581,6 @@
               ・車いすの使用、乗降・固定、簡単な歩行介助は無料です。<br>
               ・高速道路・有料駐車場の料金は実費が別にかかります。<br>
               ・道路状況や待機時間により、実際の料金は変わります。
-              <span class="tbd" data-tbd="シミュレーターの計算方法（料金表と同じ数え方か・割引の端数）">計算方法の確認</span>
             </p>
             <a href="tel:07013761890" class="tel-button mt-auto self-start !mt-5">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
@@ -661,7 +653,7 @@
         <div class="t-box">
           <h3>遠距離・早朝・深夜のご相談</h3>
           <p>遠方への通院・転院などもご相談ください。早朝・深夜の送迎は、受付時間内に事前のご相談をお願いします。予約状況や内容により、対応できない場合があります。</p>
-          <p class="t-note">当日のご予約：<span class="tbd" data-tbd="当日予約の可否（空きがあれば対応する等）">当日予約に対応するか</span></p>
+          <p class="t-note">当日のご予約は、空きがあればお電話で承ります。</p>
         </div>
       </div>
     </div>
@@ -720,21 +712,24 @@
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
         <article class="vehicle-card">
-          <figure><img src="/soraai-preview/images/taxi-vehicle-now.jpg" alt="現在の車両：車いす対応車（スロープ付き）" width="1222" height="646" loading="lazy"></figure>
+          <div class="vehicle-photo-pending" role="img" aria-label="レジアスエースの写真（準備中）">
+            <span>写真準備中</span>
+          </div>
           <div class="vehicle-card-body">
-            <span class="vehicle-status vehicle-status--now">現在</span>
-            <h3>車いすでの送迎に対応</h3>
-            <p class="mt-2 text-[15.5px] leading-[1.9]">スロープ付きの車両で、車いすのままご乗車いただけます。</p>
-            <p class="t-note mt-2"><span class="tbd" data-tbd="車両の車種名・乗車定員">車種名・乗車定員</span></p>
+            <span class="vehicle-status vehicle-status--soon">2026年12月中旬 導入予定</span>
+            <h3>ストレッチャー対応のレジアスエース</h3>
+            <p class="mt-2 text-[15.5px] leading-[1.9]">車いすのままのご乗車に加え、ストレッチャーでの送迎にも対応できる車両です。ストレッチャー使用料は片道2,000円（運賃別・往復4,000円）です。</p>
+            <p class="t-note mt-2"><span class="tbd" data-tbd="レジアスエースの写真（12月中旬の納車後にいただく）">納車後に写真を掲載</span>
+              <span class="tbd" data-tbd="レジアスエースの乗車定員（車いす・ストレッチャー・同乗者）">乗車定員</span></p>
           </div>
         </article>
-        <article class="vehicle-card vehicle-card--illust">
-          <figure><img src="/soraai-preview/images/taxi-vehicle-caravan.jpg" alt="2027年4月からの車両イメージ：キャラバン（ストレッチャー・車いす対応）" width="1400" height="933" loading="lazy"></figure>
+        <article class="vehicle-card">
+          <figure><img src="/soraai-preview/images/taxi-vehicle-now.jpg" alt="現在の車両：車いす対応車（スロープ付き）" width="1222" height="646" loading="lazy"></figure>
           <div class="vehicle-card-body">
-            <span class="vehicle-status vehicle-status--soon">2027年4月から</span>
-            <h3>キャラバンへ車両変更予定</h3>
-            <p class="mt-2 text-[15.5px] leading-[1.9]">ストレッチャー・車いすの両方に対応します。ストレッチャー使用料は片道2,000円（運賃別・往復4,000円）です。</p>
-            <p class="t-note mt-2">※ 現在、ストレッチャーでの送迎は承っておりません。画像は車両イメージです。</p>
+            <span class="vehicle-status vehicle-status--now">導入まで</span>
+            <h3>現在の車いす対応車両</h3>
+            <p class="mt-2 text-[15.5px] leading-[1.9]">レジアスエースの導入までは、スロープ付きの車両で車いすでの送迎を行っています。ストレッチャーでの送迎は承っておりません。</p>
+            <p class="t-note mt-2"><span class="tbd" data-tbd="レジアスエース納車後、現在の車両（タント）の紹介を削除">納車後にこの枠を削除</span></p>
           </div>
         </article>
       </div>
@@ -754,7 +749,7 @@
       <div class="faq">
         <details>
           <summary>介護保険は使えますか？</summary>
-          <div class="faq-a">介護保険の適用外のサービスです。料金は全額自己負担となります。身体障害者手帳または療育手帳をお持ちの方は、運賃が1割引になります。</div>
+          <div class="faq-a">介護保険の適用外のサービスです。料金は全額自己負担となります。身体障害者手帳または療育手帳をお持ちの方は、運賃が1割引（10円未満切り捨て）になります。</div>
         </details>
         <details>
           <summary>付き添いの家族も一緒に乗れますか？</summary>
@@ -770,15 +765,15 @@
         </details>
         <details>
           <summary>看護師に同乗してもらえますか？</summary>
-          <div class="faq-a">訪問看護ステーションが運営しているため、看護師の同乗をご相談いただけます。料金は30分ごと4,000円（運賃別）です。事前にご相談・ご予約ください。</div>
+          <div class="faq-a">訪問看護ステーションが運営しているため、看護師の同乗をご相談いただけます。料金は、お迎え先への到着から送迎終了まで30分ごと4,000円（運賃別）です。事前にご相談・ご予約ください。</div>
         </details>
         <details>
           <summary>土日も利用できますか？</summary>
-          <div class="faq-a">土日も営業しています。<span class="tbd" data-tbd="FAQ：土日・祝日の受付方法と時間">土日・祝日の受付方法・時間</span></div>
+          <div class="faq-a">土日は運休しています。運行とお電話の受付は、月曜日〜金曜日（9:00〜17:00）です。<span class="tbd" data-tbd="祝日・年末年始の運行と電話受付">祝日・年末年始の扱い</span></div>
         </details>
         <details>
           <summary>ストレッチャーでの送迎はできますか？</summary>
-          <div class="faq-a">現在はストレッチャーでの送迎を承っておりません。2027年4月からキャラバンへの車両変更にあわせて対応する予定です。</div>
+          <div class="faq-a">現在はストレッチャーでの送迎を承っておりません。ストレッチャーに対応した車両（レジアスエース）を導入し、対応を始める予定です。開始時期は決まり次第ご案内します。</div>
         </details>
       </div>
     </div>
@@ -792,9 +787,9 @@
         <dl class="mt-4 text-[15px] leading-[1.9]">
           <div class="grid grid-cols-[7rem_1fr] gap-2 py-2 border-b border-dashed border-[rgba(46,106,78,0.2)]"><dt class="text-[var(--leaf-mid)]">屋号</dt><dd>そらあいケアタクシー</dd></div>
           <div class="grid grid-cols-[7rem_1fr] gap-2 py-2 border-b border-dashed border-[rgba(46,106,78,0.2)]"><dt class="text-[var(--leaf-mid)]">運営会社</dt><dd>株式会社sora.ai（訪問看護ステーション sora.ai）</dd></div>
-          <div class="grid grid-cols-[7rem_1fr] gap-2 py-2 border-b border-dashed border-[rgba(46,106,78,0.2)]"><dt class="text-[var(--leaf-mid)]">許可</dt><dd>一般乗用旅客自動車運送事業（福祉輸送事業限定）<br><span class="tbd" data-tbd="介護タクシーの許可番号・許可年月日">許可番号・許可年月日</span></dd></div>
+          <div class="grid grid-cols-[7rem_1fr] gap-2 py-2 border-b border-dashed border-[rgba(46,106,78,0.2)]"><dt class="text-[var(--leaf-mid)]">許可</dt><dd>一般乗用旅客自動車運送事業（福祉輸送事業限定）<br>関自旅二第1271号（令和8年8月6日）</dd></div>
           <div class="grid grid-cols-[7rem_1fr] gap-2 py-2 border-b border-dashed border-[rgba(46,106,78,0.2)]"><dt class="text-[var(--leaf-mid)]">所在地</dt><dd>〒321-0967 栃木県宇都宮市錦3丁目6-20 TNビル2階北</dd></div>
-          <div class="grid grid-cols-[7rem_1fr] gap-2 py-2"><dt class="text-[var(--leaf-mid)]">ご予約</dt><dd><a href="tel:07013761890" class="underline underline-offset-4">070-1376-1890</a>（受付 月〜金 9:00〜17:00・土日も営業）</dd></div>
+          <div class="grid grid-cols-[7rem_1fr] gap-2 py-2"><dt class="text-[var(--leaf-mid)]">ご予約</dt><dd><a href="tel:07013761890" class="underline underline-offset-4">070-1376-1890</a>（受付 月〜金 9:00〜17:00・土日は運休）</dd></div>
         </dl>
       </div>
 
@@ -835,7 +830,7 @@
         <a href="tel:07013761890" class="contact-tel-card contact-tel-card--taxi">
           <span class="contact-tel-kicker">介護タクシーのご予約・お見積もり</span>
           <span class="contact-tel-num">070-1376-1890</span>
-          <span class="contact-tel-note">月〜金 9:00〜17:00・土日も営業</span>
+          <span class="contact-tel-note">月〜金 9:00〜17:00（土日は運休）</span>
         </a>
       </div>
 
@@ -871,8 +866,7 @@
             <!-- 介護タクシーを選んだときだけ表示（js/contact.js） -->
             <p class="contact-help contact-help--taxi" data-help-for="介護タクシーのご予約・お見積もり" hidden>
               <b>ご希望の日時・お迎え先・行き先・片道／往復</b>をご記入ください。車いすのご利用や、付き添い・看護師同乗のご希望もあわせてお知らせください。<br>
-              送信後、担当者からご連絡して内容を確認し、ご予約完了となります。お急ぎの場合はお電話が確実です。
-              <span class="tbd" data-tbd="フォームからの予約の確定方法（折り返しの連絡で確定とするか）">予約の確定方法</span></p>
+              送信後、担当者から折り返しご連絡し、内容を確認してご予約完了となります。当日のご予約は、空きがあればお電話で承ります。</p>
           </div>
 
           <div>
@@ -934,7 +928,7 @@
           <p class="font-sans-jp text-sm tracking-[0.25em] text-cream/55">介護タクシーのご予約・お見積もり</p>
           <p class="font-mincho text-lg text-cream mt-2 tracking-[0.12em]">そらあいケアタクシー</p>
           <a href="tel:07013761890" class="phone-cta inline-block font-serif-en text-3xl md:text-[2.1rem] tracking-[0.06em] mt-3 footer-tel">070-1376-1890</a>
-          <p class="font-sans-jp text-sm text-cream/55 mt-2 tracking-[0.08em]">電話受付 月〜金 9:00〜17:00　土日も営業<span class="tbd tbd--dark" data-tbd="土日の電話受付時間">土日の受付時間</span></p>
+          <p class="font-sans-jp text-sm text-cream/55 mt-2 tracking-[0.08em]">電話受付 月〜金 9:00〜17:00（土日は運休）</p>
           <a href="/soraai-preview/kaigo-taxi/" class="footer-biz-link">介護タクシーのページへ</a>
         </div>
       </div>
@@ -980,12 +974,12 @@
   <!-- Scripts（共通） -->
   <script src="/soraai-preview/js/svg-bg.js"></script>
   <script src="/soraai-preview/js/loading.js"></script>
-  <script src="/soraai-preview/js/main.js?v=20261201d"></script>
-  <script src="/soraai-preview/js/cms.js?v=20261201d"></script>
-  <script src="/soraai-preview/js/contact.js?v=20261201d"></script>
-  <script src="/soraai-preview/js/site.js?v=20261201d"></script>
+  <script src="/soraai-preview/js/main.js?v=20261205a"></script>
+  <script src="/soraai-preview/js/cms.js?v=20261205a"></script>
+  <script src="/soraai-preview/js/contact.js?v=20261205a"></script>
+  <script src="/soraai-preview/js/site.js?v=20261205a"></script>
   <!-- 確認用：【要確認】箇所の件数バッジ（本番公開前に削除） -->
-  <script src="/soraai-preview/js/tbd.js?v=20261201d"></script>
+  <script src="/soraai-preview/js/tbd.js?v=20261205a"></script>
   <script>
   /* ── アクセス計測 ── */
   (function() {

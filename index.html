@@ -120,8 +120,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
-  <link rel="stylesheet" href="/soraai-preview/css/style.css?v=20261201d">
-  <link rel="stylesheet" href="/soraai-preview/css/renewal.css?v=20261201d">
+  <link rel="stylesheet" href="/soraai-preview/css/style.css?v=20261205a">
+  <link rel="stylesheet" href="/soraai-preview/css/renewal.css?v=20261205a">
 
 
 </head>
@@ -289,9 +289,8 @@
       </div>
       <div class="w-16 h-[1px] bg-gold/60" data-hero-text></div>
 
-      <!-- 【ご提案】スマホのファーストビューから事業ページへ：採用しない場合はこの div ごと削除 -->
-      <div class="proposal proposal--on-dark md:hidden mt-10" data-proposal="スマホのトップに事業ページへのボタンを置くか">
-        <p class="proposal-label"><span>ご提案</span>スマホで事業ページへすぐ進むボタン</p>
+      <!-- スマホのファーストビューから事業ページへ（クライアント承認済み） -->
+      <div class="hero-biz-wrap md:hidden mt-10">
         <nav class="hero-biz-links" aria-label="事業のご案内">
           <a href="/soraai-preview/houmon-kango/" class="hero-biz-link hero-biz-link--nursing"><span><small>訪問看護</small>ご相談はこちら</span><span aria-hidden="true">→</span></a>
           <a href="/soraai-preview/kaigo-taxi/" class="hero-biz-link hero-biz-link--taxi"><span><small>介護タクシー</small>ご予約・お見積もり</span><span aria-hidden="true">→</span></a>
@@ -385,15 +384,16 @@
         <article class="biz-card biz-card--taxi">
           <div class="biz-card-media">
             <span class="biz-badge">新しく始めました</span>
-            <img src="/soraai-preview/images/taxi-vehicle-caravan.jpg" alt="そらあいケアタクシーの車両イメージ" loading="lazy">
+            <img src="/soraai-preview/images/taxi-vehicle-now.jpg" alt="そらあいケアタクシーの車いす対応車両" loading="lazy">
           </div>
           <div class="biz-card-body">
             <p class="biz-card-kicker">介護タクシー</p>
             <h3 class="biz-card-title">そらあいケアタクシー</h3>
             <p class="biz-card-text">車いすのまま乗れる介護タクシーです。通院・退院からお買い物、冠婚葬祭まで。訪問看護ステーションの運営なので、看護師の同乗もご相談いただけます。</p>
             <ul class="biz-card-points">
-              <li>30分ごと4,140円</li><li>ご家族1名 同乗無料</li><li>土日も営業</li>
+              <li>30分ごと4,140円</li><li>ご家族1名 同乗無料</li><li>看護師の同乗も可</li>
             </ul>
+            <p class="mt-3"><span class="tbd" data-tbd="車両写真：レジアスエースの写真に差し替え（12月中旬納車後）">レジアスエースの写真に差し替え</span></p>
             <div class="biz-card-foot">
               <a href="tel:07013761890" class="biz-card-tel"><small>ご予約・お見積もり</small>070-1376-1890</a>
               <a href="/soraai-preview/kaigo-taxi/" class="biz-card-more">詳しく見る</a>
@@ -566,11 +566,11 @@
         <span class="sec-eyebrow">News</span>
         <h2 class="sec-title">お知らせ</h2>
       </div>
-      <p class="tbd tbd--block tbd--sample mb-6" data-tbd="お知らせ欄：掲載内容・更新の担当（管理画面から更新できるようにするか）">以下はサンプルです。お知らせ欄を設けるか、誰が更新するかをご確認ください（管理画面から更新できるようにする予定）</p>
-      <ul class="news-list">
-        <li><div class="news-row"><span class="news-date">2026.12.01</span><span class="news-cat news-cat--t">介護タクシー</span><span class="news-title">介護タクシー「そらあいケアタクシー」を開始しました</span></div></li>
+      <!-- 管理画面（/admin/ の「お知らせ」）で更新。data.json に news があればそちらを表示（js/cms.js） -->
+      <ul class="news-list" data-cms="news-list">
+        <li><a href="/soraai-preview/kaigo-taxi/"><span class="news-date">2026.12.01</span><span class="news-cat news-cat--t">介護タクシー</span><span class="news-title">介護タクシー「そらあいケアタクシー」を開始しました</span></a></li>
         <li><div class="news-row"><span class="news-date">2026.12.01</span><span class="news-cat news-cat--c">お知らせ</span><span class="news-title">ホームページをリニューアルしました</span></div></li>
-        <li><div class="news-row"><span class="news-date">2026.05.28</span><span class="news-cat news-cat--n">訪問看護</span><span class="news-title">事業所を宇都宮市錦3丁目に移転しました</span></div></li>
+        <li><div class="news-row"><span class="news-date">2026.09.01</span><span class="news-cat news-cat--n">訪問看護</span><span class="news-title">事業所を宇都宮市錦3丁目に移転しました</span></div></li>
       </ul>
     </div>
   </section>
@@ -606,7 +606,7 @@
           <dl class="space-y-4" data-cms="rc-position-list">
             <div class="flex border-b border-navy/5 pb-3">
               <dt class="font-mincho text-sm text-navy w-24 shrink-0">職種</dt>
-              <dd class="font-sans-jp text-sm text-navy/65">訪問看護師<br>（正看護師・准看護師）</dd>
+              <dd class="font-sans-jp text-sm text-navy/65">訪問看護師<br>（正看護師）</dd>
             </div>
             <div class="flex border-b border-navy/5 pb-3">
               <dt class="font-mincho text-sm text-navy w-24 shrink-0">雇用形態</dt>
@@ -622,7 +622,7 @@
             </div>
             <div class="flex pb-3">
               <dt class="font-mincho text-sm text-navy w-24 shrink-0">休日</dt>
-              <dd class="font-sans-jp text-sm text-navy/65" data-cms="rc-holiday">シフト制<br>（年間休日110日以上）</dd>
+              <dd class="font-sans-jp text-sm text-navy/65" data-cms="rc-holiday">週休2日＋祝日</dd>
             </div>
           </dl>
         </div>
@@ -633,15 +633,11 @@
           <dl class="space-y-4" data-cms="rc-compensation-list">
             <div class="flex border-b border-navy/5 pb-3">
               <dt class="font-mincho text-sm text-navy w-24 shrink-0">月給</dt>
-              <dd class="font-sans-jp text-sm text-navy/65" data-cms="rc-salary">30万円〜40万円<br>（経験・資格による）</dd>
+              <dd class="font-sans-jp text-sm text-navy/65" data-cms="rc-salary">31万〜36万円<br>（総支給）</dd>
             </div>
             <div class="flex border-b border-navy/5 pb-3">
               <dt class="font-mincho text-sm text-navy w-24 shrink-0">賞与</dt>
-              <dd class="font-sans-jp text-sm text-navy/65" data-cms="rc-bonus">年2回（業績連動）</dd>
-            </div>
-            <div class="flex border-b border-navy/5 pb-3">
-              <dt class="font-mincho text-sm text-navy w-24 shrink-0">インセンティブ</dt>
-              <dd class="font-sans-jp text-sm text-navy/65">訪問件数に応じた<br>インセンティブ制度あり</dd>
+              <dd class="font-sans-jp text-sm text-navy/65" data-cms="rc-bonus">昨年度実績 1か月分</dd>
             </div>
             <div class="flex border-b border-navy/5 pb-3">
               <dt class="font-mincho text-sm text-navy w-24 shrink-0">昇給</dt>
@@ -660,8 +656,10 @@
           <ul class="space-y-3 font-sans-jp text-sm text-navy/65" data-cms="rc-benefits">
             <li class="flex items-start gap-2"><span class="text-sage-dark mt-0.5">&#9679;</span>社会保険完備（健康・厚生年金・雇用・労災）</li>
             <li class="flex items-start gap-2"><span class="text-sage-dark mt-0.5">&#9679;</span>車通勤可（駐車場完備）</li>
+            <li class="flex items-start gap-2"><span class="text-sage-dark mt-0.5">&#9679;</span>社用車で直行直帰可</li>
             <li class="flex items-start gap-2"><span class="text-sage-dark mt-0.5">&#9679;</span>制服貸与</li>
             <li class="flex items-start gap-2"><span class="text-sage-dark mt-0.5">&#9679;</span>スマートフォン・タブレット支給</li>
+            <li class="flex items-start gap-2"><span class="text-sage-dark mt-0.5">&#9679;</span>同行研修（1〜2か月）</li>
             <li class="flex items-start gap-2"><span class="text-sage-dark mt-0.5">&#9679;</span>研修制度・資格取得支援</li>
             <li class="flex items-start gap-2"><span class="text-sage-dark mt-0.5">&#9679;</span>精神科訪問看護研修あり</li>
             <li class="flex items-start gap-2"><span class="text-sage-dark mt-0.5">&#9679;</span>オンコール手当・残業手当</li>
@@ -680,8 +678,6 @@
         </p>
         <p class="font-sans-jp text-sm mt-6 recruit-voice-sig">— 看護師スタッフ</p>
       </div>
-
-      <p class="text-center mb-10"><span class="tbd" data-tbd="採用：介護タクシーのドライバー募集を載せるか">介護タクシーのドライバー募集も掲載するか</span></p>
 
       <div class="text-center scroll-fade-in">
         <p class="font-mincho text-base tracking-[0.1em] mb-6 recruit-sub">ご応募・ご質問はお気軽にどうぞ</p>
@@ -727,8 +723,7 @@
             <div class="flex border-b pb-5" style="border-color:rgba(67,153,200,0.15)">
               <dt class="font-mincho text-base company-dt w-32 md:w-36 shrink-0 tracking-[0.12em]">アクセス</dt>
               <dd class="font-sans-jp text-sm company-dd leading-[1.9]" data-cms="co-access">
-                JR「宇都宮駅」より徒歩約21分<br>
-                路線バス「河内庁舎正門」停より徒歩約3分
+                JR「宇都宮駅」より徒歩約21分
               </dd>
             </div>
             <div class="flex border-b pb-5" style="border-color:rgba(67,153,200,0.15)">
@@ -753,10 +748,9 @@
             </div>
             <div class="flex pb-5">
               <dt class="font-mincho text-base company-dt w-32 md:w-36 shrink-0 tracking-[0.12em]">設立</dt>
-              <dd class="font-sans-jp text-base company-dd" data-cms="co-founded">2024年9月4日</dd>
+              <dd class="font-sans-jp text-base company-dd" data-cms="co-founded">2024年8月28日</dd>
             </div>
           </dl>
-          <p class="mt-2"><span class="tbd" data-tbd="設立日（サイト・管理画面・本番データで3種類が混在）">設立日が3種類混在（2024年8月28日／9月4日／10月1日）。正しい日付</span></p>
         </div>
 
         <div class="scroll-fade-in">
@@ -787,8 +781,8 @@
           <h3>そらあいケアタクシー</h3>
           <dl>
             <div><dt>電話</dt><dd><a href="tel:07013761890">070-1376-1890</a></dd></div>
-            <div><dt>受付</dt><dd>月〜金 9:00〜17:00・土日も営業</dd></div>
-            <div><dt>許可</dt><dd>一般乗用旅客自動車運送事業（福祉輸送事業限定）<br><span class="tbd" data-tbd="介護タクシーの許可番号（会社概要）">許可番号</span></dd></div>
+            <div><dt>受付</dt><dd>月〜金 9:00〜17:00（土日は運休）</dd></div>
+            <div><dt>許可</dt><dd>一般乗用旅客自動車運送事業（福祉輸送事業限定）<br>関自旅二第1271号（令和8年8月6日）</dd></div>
           </dl>
         </div>
       </div>
@@ -819,7 +813,7 @@
         <a href="tel:07013761890" class="contact-tel-card contact-tel-card--taxi">
           <span class="contact-tel-kicker">介護タクシーのご予約・お見積もり</span>
           <span class="contact-tel-num">070-1376-1890</span>
-          <span class="contact-tel-note">月〜金 9:00〜17:00・土日も営業</span>
+          <span class="contact-tel-note">月〜金 9:00〜17:00（土日は運休）</span>
         </a>
       </div>
 
@@ -855,8 +849,7 @@
             <!-- 介護タクシーを選んだときだけ表示（js/contact.js） -->
             <p class="contact-help contact-help--taxi" data-help-for="介護タクシーのご予約・お見積もり" hidden>
               <b>ご希望の日時・お迎え先・行き先・片道／往復</b>をご記入ください。車いすのご利用や、付き添い・看護師同乗のご希望もあわせてお知らせください。<br>
-              送信後、担当者からご連絡して内容を確認し、ご予約完了となります。お急ぎの場合はお電話が確実です。
-              <span class="tbd" data-tbd="フォームからの予約の確定方法（折り返しの連絡で確定とするか）">予約の確定方法</span></p>
+              送信後、担当者から折り返しご連絡し、内容を確認してご予約完了となります。当日のご予約は、空きがあればお電話で承ります。</p>
           </div>
 
           <div>
@@ -918,7 +911,7 @@
           <p class="font-sans-jp text-sm tracking-[0.25em] text-cream/55">介護タクシーのご予約・お見積もり</p>
           <p class="font-mincho text-lg text-cream mt-2 tracking-[0.12em]">そらあいケアタクシー</p>
           <a href="tel:07013761890" class="phone-cta inline-block font-serif-en text-3xl md:text-[2.1rem] tracking-[0.06em] mt-3 footer-tel">070-1376-1890</a>
-          <p class="font-sans-jp text-sm text-cream/55 mt-2 tracking-[0.08em]">電話受付 月〜金 9:00〜17:00　土日も営業<span class="tbd tbd--dark" data-tbd="土日の電話受付時間">土日の受付時間</span></p>
+          <p class="font-sans-jp text-sm text-cream/55 mt-2 tracking-[0.08em]">電話受付 月〜金 9:00〜17:00（土日は運休）</p>
           <a href="/soraai-preview/kaigo-taxi/" class="footer-biz-link">介護タクシーのページへ</a>
         </div>
       </div>
@@ -958,12 +951,12 @@
   <!-- Scripts（共通） -->
   <script src="/soraai-preview/js/svg-bg.js"></script>
   <script src="/soraai-preview/js/loading.js"></script>
-  <script src="/soraai-preview/js/main.js?v=20261201d"></script>
-  <script src="/soraai-preview/js/cms.js?v=20261201d"></script>
-  <script src="/soraai-preview/js/contact.js?v=20261201d"></script>
-  <script src="/soraai-preview/js/site.js?v=20261201d"></script>
+  <script src="/soraai-preview/js/main.js?v=20261205a"></script>
+  <script src="/soraai-preview/js/cms.js?v=20261205a"></script>
+  <script src="/soraai-preview/js/contact.js?v=20261205a"></script>
+  <script src="/soraai-preview/js/site.js?v=20261205a"></script>
   <!-- 確認用：【要確認】箇所の件数バッジ（本番公開前に削除） -->
-  <script src="/soraai-preview/js/tbd.js?v=20261201d"></script>
+  <script src="/soraai-preview/js/tbd.js?v=20261205a"></script>
   <script>
   /* ── アクセス計測 ── */
   (function() {

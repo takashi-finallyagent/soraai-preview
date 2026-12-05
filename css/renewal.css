@@ -87,6 +87,8 @@
   font-size: 14px; font-weight: 700; letter-spacing: 0.12em; color: #fff;
   background: #7B5CC4; border-radius: 3px; padding: 0.2em 0.8em;
 }
+/* スマホのヒーロー：事業ページへのボタンの枠 */
+.hero-biz-wrap { width: 100%; max-width: 22rem; }
 /* 暗い背景（ヒーロー）の上に置くご提案 */
 .proposal--on-dark { background: transparent; width: 100%; max-width: 22rem; padding: 2.3rem 0.9rem 0.9rem; }
 .proposal--on-dark::after { inset: 0; border-color: #C3B2F5; }
@@ -656,6 +658,10 @@ body[data-page="taxi"] .sec-head .section-draw-line { color: var(--leaf); }
 .vehicle-card figure img { width: 100%; height: 100%; object-fit: cover; }
 .vehicle-card--illust figure img { object-fit: contain; padding: 6%; }
 .vehicle-card-body { padding: 1.4rem 1.5rem 1.6rem; }
+.vehicle-photo-pending { aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center;
+  background: repeating-linear-gradient(135deg, var(--leaf-mist) 0 14px, #fff 14px 28px); }
+.vehicle-photo-pending span { font-family: var(--font-sans-jp); font-size: 15px; letter-spacing: 0.2em; color: var(--leaf-mid);
+  background: #fff; border: 1px solid rgba(46,106,78,0.25); border-radius: 3px; padding: 0.4em 1.2em; }
 .vehicle-status { display: inline-block; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; padding: 0.25em 0.8em; border-radius: 2px; }
 .vehicle-status--now { background: var(--leaf-mid); color: #fff; }
 .vehicle-status--soon { background: var(--apricot); color: var(--apricot-deep); }
