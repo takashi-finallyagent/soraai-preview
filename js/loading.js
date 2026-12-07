@@ -89,4 +89,12 @@ document.addEventListener('DOMContentLoaded', () => {
       duration: 1.0,
       ease: 'power3.inOut'
     });
+
+  // お知らせへ直接来たとき（投稿ページの「サイトで見る」など）は演出を待たせない
+  if (location.hash === '#news') {
+    setTimeout(() => {
+      tl.progress(1);
+      document.getElementById('news').scrollIntoView({ behavior: 'instant' });
+    }, 0);
+  }
 });

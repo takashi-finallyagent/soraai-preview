@@ -382,14 +382,20 @@ body[data-page="taxi"] #nav-overlay { background-color: rgba(26, 64, 48, 0.97); 
    ━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 #news { background: #EEF6FB; }
 .news-list li { border-bottom: 1px solid rgba(8,61,95,0.1); }
-.news-list a, .news-list .news-row { display: grid; grid-template-columns: 1fr; gap: 0.3rem; padding: 1.2rem 0.2rem; }
-@media (min-width: 768px) { .news-list a, .news-list .news-row { grid-template-columns: 8.5rem 7.5rem 1fr; align-items: baseline; gap: 1rem; } }
+.news-list .news-row { display: grid; grid-template-columns: 1fr; gap: 0.3rem; padding: 1.2rem 0.2rem; }
+@media (min-width: 768px) { .news-list .news-row { grid-template-columns: 7.5rem 8.5rem 1fr; align-items: baseline; gap: 1rem; } }
 .news-date { font-family: var(--font-serif-en); font-size: 15px; letter-spacing: 0.1em; color: rgba(8,61,95,0.6); }
-.news-cat { font-family: var(--font-sans-jp); font-size: 14px; letter-spacing: 0.1em; padding: 0.15em 0.7em; border-radius: 2px; justify-self: start; }
+.news-cat { font-family: var(--font-sans-jp); font-size: 14px; letter-spacing: 0.1em; padding: 0.15em 0.7em; border-radius: 2px; justify-self: start; white-space: nowrap; }
 .news-cat--t { background: var(--leaf-pale); color: var(--leaf-deep); }
 .news-cat--n { background: rgba(67,153,200,0.12); color: var(--sky-deep); }
 .news-cat--c { background: rgba(137,118,88,0.12); color: #5C4E38; }
 .news-title { font-family: var(--font-sans-jp); font-size: 15px; line-height: 1.8; color: var(--sky-deep); }
+.news-main { min-width: 0; overflow-wrap: anywhere; }
+.news-main a { text-decoration: underline; text-decoration-color: rgba(67,153,200,0.5); text-underline-offset: 0.3em; }
+.news-body { margin-top: 0.3rem; font-family: var(--font-sans-jp); font-size: 15px; line-height: 1.9; color: rgba(8,61,95,0.8); }
+.news-img { display: block; margin-top: 0.9rem; width: auto; max-width: min(100%, 26rem); max-height: 26rem; border-radius: 2px; }
+.news-more { display: block; margin: 1.8rem auto 0; padding: 0.8rem 1.8rem; border: 1px solid rgba(8,61,95,0.25); border-radius: 2px; background: transparent; font-family: var(--font-sans-jp); font-size: 15px; color: var(--sky-deep); cursor: pointer; }
+.news-more:hover { background: rgba(255,255,255,0.7); }
 
 /* 会社概要：事業所一覧 */
 .office-list { margin-top: 3.5rem; display: grid; grid-template-columns: 1fr; gap: 1.2rem; }

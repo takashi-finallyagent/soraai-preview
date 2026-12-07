@@ -19,6 +19,60 @@
       '</div>';
   }
 
+  var NEWS_CAT = {
+    nursing: ['訪問看護', 'news-cat--n'],
+    taxi:    ['介護タクシー', 'news-cat--t'],
+    company: ['お知らせ', 'news-cat--c']
+  };
+  function escAttr(s) { return escH(s).split('"').join('&quot;'); }
+  function newsLink(url, inner) {
+    var ext = /^https?:\/\//.test(url) && url.indexOf(location.origin + '/') !== 0;
+    return '<a href="' + escAttr(url) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + inner + '</a>';
+  }
+  // 本文：改行はそのまま、書かれた URL はリンクにする
+  function newsText(text) {
+    return String(text).split(/(https?:\/\/[\w\-.~:\/?#@!$&*+,;=%]+)/).map(function (part, i) {
+      return i % 2 ? newsLink(part, escH(part)) : escH(part).replace(/\n/g, '<br>');
+    }).join('');
+  }
+  function newsItem(n) {
+    var cat = NEWS_CAT[n.category] || NEWS_CAT.company;
+    // リンクは http(s) と サイト内（/ 始まり）だけ許可
+    var url = String(n.url || '').trim();
+    var title = /^(https?:\/\/|\/(?!\/))/.test(url) ? newsLink(url, escH(n.title)) : newsText(n.title);
+    var image = /^\/images\/news\/[\w\-]+\.(jpg|png)$/.test(n.image || '') || /^data:image\/jpeg;base64,/.test(n.image || '') ? n.image : '';
+    return '<li><div class="news-row">' +
+      '<span class="news-date">' + escH(String(n.date || '').replace(/-/g, '.')) + '</span>' +
+      '<span class="news-cat ' + cat[1] + '">' + cat[0] + '</span>' +
+      '<div class="news-main"><p class="news-title">' + title + '</p>' +
+      (n.body ? '<p class="news-body">' + newsText(n.body) + '</p>' : '') +
+      (image ? '<img class="news-img" src="' + escAttr(image) + '" alt="" loading="lazy">' : '') +
+      '</div></div></li>';
+  }
+  function renderNews(el, news) {
+    var max = parseInt(el.getAttribute('data-max') || '5', 10);
+    var items = news
+      .filter(function (n) { return n && n.visible !== false && n.title; })
+      .sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+    el.innerHTML = items.length
+      ? items.slice(0, max).map(newsItem).join('')
+      : '<li><div class="news-row"><p class="news-title">現在、お知らせはありません。</p></div></li>';
+    if (items.length > max) {
+      var more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'news-more';
+      more.textContent = '過去のお知らせを見る';
+      more.addEventListener('click', function () {
+        el.innerHTML = items.map(newsItem).join('');
+        more.remove();
+        if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+      });
+      el.parentNode.insertBefore(more, el.nextSibling);
+    }
+    // ページの高さが変わるので、スクロール演出の位置を計算し直す
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+  }
+
   fetch('/soraai-preview/data.json?v=' + Date.now())
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) {
@@ -74,34 +128,9 @@
         if (voiceEl && r.staffvoice) voiceEl.textContent = r.staffvoice;
       }
 
-      // ── News（お知らせ：管理画面の「お知らせ」で更新） ──
+      // ── News（お知らせ：投稿ページ /post/ で更新） ──
       var newsEl = document.querySelector('[data-cms="news-list"]');
-      if (newsEl && Array.isArray(d.news)) {
-        var CAT = {
-          nursing: ['訪問看護', 'news-cat--n'],
-          taxi:    ['介護タクシー', 'news-cat--t'],
-          company: ['お知らせ', 'news-cat--c']
-        };
-        var max = parseInt(newsEl.getAttribute('data-max') || '5', 10);
-        var items = d.news
-          .filter(function (n) { return n && n.visible !== false && n.title; })
-          .sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); })
-          .slice(0, max);
-        newsEl.innerHTML = items.length ? items.map(function (n) {
-          var cat = CAT[n.category] || CAT.company;
-          var date = String(n.date || '').replace(/-/g, '.');
-          var inner = '<span class="news-date">' + escH(date) + '</span>' +
-            '<span class="news-cat ' + cat[1] + '">' + cat[0] + '</span>' +
-            '<span class="news-title">' + escH(n.title) + '</span>';
-          // リンクは http(s) と サイト内（/ 始まり）だけ許可
-          var url = String(n.url || '').trim();
-          if (/^(https?:\/\/|\/(?!\/))/.test(url)) {
-            var ext = /^https?:\/\//.test(url) && url.indexOf(location.origin) !== 0;
-            return '<li><a href="' + escH(url).replace(/"/soraai-preview/g, '&quot;') + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + inner + '</a></li>';
-          }
-          return '<li><div class="news-row">' + inner + '</div></li>';
-        }).join('') : '<li><div class="news-row"><span class="news-title">現在、お知らせはありません。</span></div></li>';
-      }
+      if (newsEl && Array.isArray(d.news)) renderNews(newsEl, d.news);
 
       // ── Company ──
       var c = d.company;

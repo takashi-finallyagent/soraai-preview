@@ -1,0 +1,10 @@
+{
+  "name": "sora.ai お知らせ投稿",
+  "short_name": "お知らせ投稿",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4F9FC",
+  "theme_color": "#ffffff",
+  "icons": [{ "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }]
+}
