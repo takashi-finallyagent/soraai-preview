@@ -50,9 +50,7 @@
     if (video) { // 再生画面を出すので、リンクだけの行は消す（文中のリンクは残す）
       var keep = function (line) { return line.trim() !== video[0]; };
       if (!keep(head)) head = '';
-      body = body.split('
-').filter(keep).join('
-').trim();
+      body = body.split('\n').filter(keep).join('\n').trim();
       if (url === video[0]) url = '';
     }
     var title = /^(https?:\/\/|\/(?!\/))/.test(url) ? newsLink(url, escH(head)) : newsText(head);
