@@ -35,17 +35,34 @@
       return i % 2 ? newsLink(part, escH(part)) : escH(part).replace(/\n/g, '<br>');
     }).join('');
   }
+  // YouTube のリンクが書かれていたら、その場で再生できるようにする（[1] はショート動画、[2] は動画 ID）
+  var YOUTUBE = /https?:\/\/(?:(?:www|m)\.)?(?:youtube\.com\/(?:watch\?(?:[\w\-.~%=&]*&)?v=|(shorts)\/|live\/|embed\/)|youtu\.be\/)([\w-]{11})[\w\-.~:\/?#@!$&*+,;=%]*/;
+  function newsVideo(m) {
+    return '<div class="news-video' + (m[1] ? ' news-video--short' : '') + '"><iframe src="https://www.youtube-nocookie.com/embed/' + m[2] +
+      '?rel=0&amp;playsinline=1" title="YouTube 動画" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
+  }
   function newsItem(n) {
     var cat = NEWS_CAT[n.category] || NEWS_CAT.company;
     // リンクは http(s) と サイト内（/ 始まり）だけ許可
     var url = String(n.url || '').trim();
-    var title = /^(https?:\/\/|\/(?!\/))/.test(url) ? newsLink(url, escH(n.title)) : newsText(n.title);
+    var head = String(n.title), body = String(n.body || '');
+    var video = (head + '\n' + body).match(YOUTUBE) || url.match(YOUTUBE);
+    if (video) { // 再生画面を出すので、リンクだけの行は消す（文中のリンクは残す）
+      var keep = function (line) { return line.trim() !== video[0]; };
+      if (!keep(head)) head = '';
+      body = body.split('
+').filter(keep).join('
+').trim();
+      if (url === video[0]) url = '';
+    }
+    var title = /^(https?:\/\/|\/(?!\/))/.test(url) ? newsLink(url, escH(head)) : newsText(head);
     var image = /^\/images\/news\/[\w\-]+\.(jpg|png)$/.test(n.image || '') || /^data:image\/jpeg;base64,/.test(n.image || '') ? n.image : '';
     return '<li><div class="news-row">' +
       '<span class="news-date">' + escH(String(n.date || '').replace(/-/g, '.')) + '</span>' +
       '<span class="news-cat ' + cat[1] + '">' + cat[0] + '</span>' +
-      '<div class="news-main"><p class="news-title">' + title + '</p>' +
-      (n.body ? '<p class="news-body">' + newsText(n.body) + '</p>' : '') +
+      '<div class="news-main">' + (head ? '<p class="news-title">' + title + '</p>' : '') +
+      (body ? '<p class="news-body">' + newsText(body) + '</p>' : '') +
+      (video ? newsVideo(video) : '') +
       (image ? '<img class="news-img" src="' + escAttr(image) + '" alt="" loading="lazy">' : '') +
       '</div></div></li>';
   }

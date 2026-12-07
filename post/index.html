@@ -56,6 +56,8 @@ header h1 { flex: 1; font-size: 17px; }
 .post .body { margin-top: 2px; white-space: pre-line; overflow-wrap: anywhere; }
 .post .url { font-size: 14px; color: var(--main); overflow-wrap: anywhere; }
 .post img { display: block; width: 100%; max-height: 420px; object-fit: cover; margin-top: 12px; border-radius: 14px; border: 1px solid var(--line); }
+.post .yt { position: relative; } .post .yt::after, .ytbox::after { content: "▶ YouTube"; position: absolute; left: 10px; bottom: 10px; padding: 2px 12px; border-radius: 999px; background: rgba(8,40,62,.85); color: #fff; font-size: 14px; font-weight: 700; }
+.post .yt img, .ytbox img { aspect-ratio: 16 / 9; object-fit: cover; }
 .post.off h2, .post.off .body, .post.off img { opacity: .5; }
 .acts { display: flex; gap: 4px; margin: 8px 0 -8px -10px; }
 .acts button { min-height: 44px; padding: 0 12px; font-size: 15px; color: var(--sub); font-weight: 600; border-radius: 999px; }
@@ -83,6 +85,10 @@ dialog::backdrop { background: rgba(8,40,62,.45); }
 .photo img { display: block; width: 100%; max-height: 340px; object-fit: contain; background: var(--bg); border-radius: 14px; }
 .photo button { position: absolute; top: 10px; right: 10px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: rgba(8,40,62,.85); color: #fff; font-size: 14px; font-weight: 700; }
 .photo p { font-size: 14px; color: var(--sub); margin-top: 6px; }
+.ytbox { position: relative; margin-bottom: 12px; }
+.ytbox img { display: block; width: 100%; border-radius: 14px; background: var(--bg); }
+.more ol { padding: 0 0 4px 1.4em; font-size: 15px; } .more li { margin-bottom: 8px; }
+.more .note { font-size: 14px; color: var(--sub); padding-bottom: 14px; }
 .tools { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 8px; }
 .tools .link { gap: 8px; cursor: pointer; }
 .tools input { position: absolute; opacity: 0; width: 1px; height: 1px; }
@@ -146,6 +152,7 @@ dialog::backdrop { background: rgba(8,40,62,.45); }
         <button type="button" id="photo-remove">写真を外す</button>
         <p>人が写っている写真は、ご本人の了承を得てから載せてください。</p>
       </div>
+      <div class="ytbox" id="yt" hidden><img alt="サイトに表示される YouTube 動画"></div>
       <p class="error" id="form-error" role="alert" hidden></p>
       <div class="tools">
         <div><input type="file" id="file" accept="image/*"><label class="link" for="file">
@@ -154,6 +161,15 @@ dialog::backdrop { background: rgba(8,40,62,.45); }
         <span id="count"></span>
       </div>
       <details class="more">
+        <summary>動画をのせるには</summary>
+        <ol>
+          <li>YouTubeアプリの「＋」から動画をアップロードします。公開範囲は「公開」か「限定公開」を選びます。</li>
+          <li>アップロードした動画の「共有」を押し、「リンクをコピー」を選びます。</li>
+          <li>この画面の本文にリンクを貼り付けます。下に動画の画像が出たら準備完了です。</li>
+        </ol>
+        <p class="note">「非公開」の動画は再生できません。「限定公開」はYouTubeの検索に出ませんが、サイトを見た人は再生できます。人が写っている動画は、ご本人の了承を得てから載せてください。</p>
+      </details>
+      <details class="more" id="detail">
         <summary>日付・リンクを変える</summary>
         <label>日付<input class="field" type="date" name="date" required></label>
         <label>見出しにつけるリンク（なくてもOK）<input class="field" type="text" inputmode="url" name="url" maxlength="300" placeholder="https://…" autocapitalize="off" autocomplete="off"></label>
@@ -176,6 +192,12 @@ dialog::backdrop { background: rgba(8,40,62,.45); }
   var MAX = 500;
   var DRAFT = 'soraai_post_draft';
   var CATS = { company: 'お知らせ', nursing: '訪問看護', taxi: '介護タクシー' };
+  // js/cms.js と同じ判定。[2] が動画 ID
+  var YOUTUBE = /https?:\/\/(?:(?:www|m)\.)?(?:youtube\.com\/(?:watch\?(?:[\w\-.~%=&]*&)?v=|(shorts)\/|live\/|embed\/)|youtu\.be\/)([\w-]{11})[\w\-.~:\/?#@!$&*+,;=%]*/;
+  function ytThumb(value) {
+    var m = String(value).match(YOUTUBE);
+    return m ? 'https://i.ytimg.com/vi/' + m[2] + '/hqdefault.jpg' : '';
+  }
   var $ = function (id) { return document.getElementById(id); };
   var form = $('form'), text = $('text'), composer = $('composer');
   var news = [], editing = null, image = '', removeImage = false, busy = false;
@@ -258,6 +280,8 @@ dialog::backdrop { background: rgba(8,40,62,.45); }
       if (n.body) el.append(node('p', 'body', n.body));
       if (n.url) el.append(node('p', 'url', 'リンク：' + n.url));
       if (n.image) { var img = node('img'); img.src = n.image; img.alt = ''; img.loading = 'lazy'; el.append(img); }
+      var thumb = ytThumb([n.title, n.body, n.url].join('\n'));
+      if (thumb) { var yt = node('div', 'yt'), pic = node('img'); pic.src = thumb; pic.alt = ''; pic.loading = 'lazy'; yt.append(pic); el.append(yt); }
       var acts = node('div', 'acts');
       [['編集', '', function () { open(n); }],
        [off ? '公開する' : '非表示にする', '', function () { act({ action: 'newsVisible', id: n.id, visible: off }, off ? '公開しました' : '非表示にしました', off); }],
@@ -299,7 +323,7 @@ dialog::backdrop { background: rgba(8,40,62,.45); }
     form.category.value = (n ? n.category : draft.category) || 'company';
     form.date.value = n ? n.date : today();
     form.url.value = n ? n.url || '' : '';
-    form.querySelector('.more').open = false;
+    form.querySelectorAll('.more').forEach(function (d) { d.open = false; });
     $('submit').textContent = n ? '保存する' : '投稿する';
     showPhoto(n && n.image);
     composer.showModal();
@@ -317,6 +341,9 @@ dialog::backdrop { background: rgba(8,40,62,.45); }
     $('count').textContent = len + ' / ' + MAX;
     $('count').className = len > MAX ? 'over' : '';
     $('submit').disabled = busy || !len || len > MAX;
+    var thumb = ytThumb(text.value + '\n' + form.url.value);
+    $('yt').hidden = !thumb;
+    if (thumb && $('yt').firstChild.src !== thumb) $('yt').firstChild.src = thumb;
     text.style.height = 'auto';
     text.style.height = text.scrollHeight + 'px';
   }
