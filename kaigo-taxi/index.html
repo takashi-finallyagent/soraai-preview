@@ -127,8 +127,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
-  <link rel="stylesheet" href="/soraai-preview/css/style.css?v=20261205a">
-  <link rel="stylesheet" href="/soraai-preview/css/renewal.css?v=20261205a">
+  <link rel="stylesheet" href="/soraai-preview/css/style.css?v=20261207a">
+  <link rel="stylesheet" href="/soraai-preview/css/renewal.css?v=20261207a">
 
 
 </head>
@@ -220,7 +220,7 @@
             </a>
             <a href="#price" class="ghost-button">料金を見る</a>
           </div>
-          <p class="t-note mt-3">土日は運休です。<span class="tbd" data-tbd="祝日・年末年始の運行と電話受付">祝日・年末年始の扱い</span></p>
+          <p class="t-note mt-3">土日は運休です。</p>
         </div>
 
         <div class="lg:col-span-6">
@@ -411,8 +411,7 @@
                 <tr><td>看護師の同乗<span class="sub">お迎え先への到着から送迎終了まで計算</span></td><td class="yen">4,000<small>円／30分</small></td></tr>
                 <tr><td>車いすの使用</td><td class="free">無料</td></tr>
                 <tr><td>車いすの乗降・固定、簡単な歩行介助</td><td class="free">無料</td></tr>
-                <tr><td>ストレッチャーの使用<span class="sub">ストレッチャー対応車両の導入後に開始予定（現在は承っておりません）
-                  <span class="tbd" data-tbd="ストレッチャー送迎の開始時期（レジアスエース納車後すぐか、2027年4月か）">開始時期</span></span></td><td class="yen">2,000<small>円／片道</small></td></tr>
+                <tr><td>ストレッチャーの使用<span class="sub">2026年12月中旬、レジアスエースの導入と同時に開始予定（現在は承っておりません）</span></td><td class="yen">2,000<small>円／片道</small></td></tr>
               </tbody>
             </table>
           </div>
@@ -659,15 +658,9 @@
     </div>
   </section>
 
-  <!-- 【ご提案】ドライバー紹介：掲載しない場合は次の 1 行を削除 -->
-<!-- ========================================
-     【ご提案】ドライバー紹介
-     パンフレットのドライバー紹介を Web にも載せる案。
-     載せない場合は templates/pages/kaigo-taxi/index.html の
-     「@include proposal-driver.html」の 1 行を削除して python build.py。
-     ======================================== -->
-  <div class="proposal" data-proposal="ドライバー紹介を掲載するか">
-    <p class="proposal-label"><span>ご提案</span>パンフレットのドライバー紹介を、Webにも掲載する案です。掲載しない場合はこの枠ごと削除できます。</p>
+  <!-- ========================================
+       ドライバー紹介（写真は当面パンフレットのもの）
+       ======================================== -->
   <section id="driver" class="t-section t-bg-white">
     <div class="max-w-5xl mx-auto px-5 md:px-10">
       <div class="sec-head">
@@ -678,7 +671,6 @@
       <div class="driver-card">
         <div class="text-center">
           <img src="/soraai-preview/images/taxi-driver-shiina.jpg" alt="ドライバー 椎名碧花" class="driver-photo" width="600" height="800" loading="lazy">
-          <p class="t-note mt-2"><span class="tbd" data-tbd="ドライバー写真のWeb掲載可否">写真のWeb掲載可否</span></p>
         </div>
         <div>
           <p class="driver-ruby">しいな　きよか</p>
@@ -697,7 +689,6 @@
       </div>
     </div>
   </section>
-  </div>
 
 
   <!-- ========================================
@@ -718,7 +709,7 @@
           <div class="vehicle-card-body">
             <span class="vehicle-status vehicle-status--soon">2026年12月中旬 導入予定</span>
             <h3>ストレッチャー対応のレジアスエース</h3>
-            <p class="mt-2 text-[15.5px] leading-[1.9]">車いすのままのご乗車に加え、ストレッチャーでの送迎にも対応できる車両です。ストレッチャー使用料は片道2,000円（運賃別・往復4,000円）です。</p>
+            <p class="mt-2 text-[15.5px] leading-[1.9]">車いすのままのご乗車に加え、導入と同時にストレッチャーでの送迎を始めます。ストレッチャー使用料は片道2,000円（運賃別・往復4,000円）です。</p>
             <p class="t-note mt-2"><span class="tbd" data-tbd="レジアスエースの写真（12月中旬の納車後にいただく）">納車後に写真を掲載</span>
               <span class="tbd" data-tbd="レジアスエースの乗車定員（車いす・ストレッチャー・同乗者）">乗車定員</span></p>
           </div>
@@ -769,11 +760,11 @@
         </details>
         <details>
           <summary>土日も利用できますか？</summary>
-          <div class="faq-a">土日は運休しています。運行とお電話の受付は、月曜日〜金曜日（9:00〜17:00）です。<span class="tbd" data-tbd="祝日・年末年始の運行と電話受付">祝日・年末年始の扱い</span></div>
+          <div class="faq-a">土日は運休しています。運行とお電話の受付は、月曜日〜金曜日（9:00〜17:00）です。</div>
         </details>
         <details>
           <summary>ストレッチャーでの送迎はできますか？</summary>
-          <div class="faq-a">現在はストレッチャーでの送迎を承っておりません。ストレッチャーに対応した車両（レジアスエース）を導入し、対応を始める予定です。開始時期は決まり次第ご案内します。</div>
+          <div class="faq-a">現在はストレッチャーでの送迎を承っておりません。2026年12月中旬に予定しているレジアスエースの導入と同時に、対応を始めます。</div>
         </details>
       </div>
     </div>
@@ -974,12 +965,12 @@
   <!-- Scripts（共通） -->
   <script src="/soraai-preview/js/svg-bg.js"></script>
   <script src="/soraai-preview/js/loading.js"></script>
-  <script src="/soraai-preview/js/main.js?v=20261205a"></script>
-  <script src="/soraai-preview/js/cms.js?v=20261205a"></script>
-  <script src="/soraai-preview/js/contact.js?v=20261205a"></script>
-  <script src="/soraai-preview/js/site.js?v=20261205a"></script>
+  <script src="/soraai-preview/js/main.js?v=20261207a"></script>
+  <script src="/soraai-preview/js/cms.js?v=20261207a"></script>
+  <script src="/soraai-preview/js/contact.js?v=20261207a"></script>
+  <script src="/soraai-preview/js/site.js?v=20261207a"></script>
   <!-- 確認用：【要確認】箇所の件数バッジ（本番公開前に削除） -->
-  <script src="/soraai-preview/js/tbd.js?v=20261205a"></script>
+  <script src="/soraai-preview/js/tbd.js?v=20261207a"></script>
   <script>
   /* ── アクセス計測 ── */
   (function() {
