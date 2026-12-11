@@ -874,3 +874,108 @@ body .text-base { font-size: 17px; }
 /* 大きな画面では全体を拡大（rem 基準のため余白・幅も比例して広がる） */
 @media (min-width: 1024px) { html { font-size: 17px; } }
 @media (min-width: 1440px) { html { font-size: 18px; } }
+
+/* ━━ 狭い画面・拡大表示（ブラウザの拡大や大きい文字の設定で、幅が 240px 前後になる端末）への対応 ━━ */
+/* 横スクロールの防止：長いメールアドレス等を折り返し、画面外へのはみ出しは切る */
+html { overflow-x: clip; }
+html, body { max-width: 100%; }
+@supports (overflow: clip) { body { overflow-x: clip; } body.loading { overflow: hidden; } }
+body { overflow-wrap: break-word; }
+.company-dd, .company-dd a, dd { min-width: 0; overflow-wrap: anywhere; }
+.company-dd a[href^="mailto:"] { word-break: break-all; }
+
+/* ヒーロー：中身が画面より高くなるときは、切らずに高さを伸ばす */
+@media (max-width: 767px) {
+  #hero { height: auto; min-height: 100vh; min-height: 100svh; display: flex; }
+  #hero > .relative { height: auto; width: 100%; padding-top: 6rem; padding-bottom: 3rem; }
+}
+@media (max-width: 340px) {
+  #hero > .relative { padding-left: 1.1rem; padding-right: 1.1rem; }
+  #hero-brand { max-width: 100%; margin-bottom: 2rem; }
+  #hero-deco { min-width: 0 !important; inset: -1.2rem -0.4rem !important; }
+  #hero [data-hero-text] p, #hero p { letter-spacing: 0.04em; }
+  #hero .space-y-2 { margin-bottom: 1.5rem; }
+  .hero-biz-wrap { margin-top: 1.5rem; }
+  .hero-biz-link { letter-spacing: 0; padding-left: 0.8rem; padding-right: 0.8rem; }
+  .hero-biz-link small { letter-spacing: 0.06em; }
+  #hero-logo-mark { width: 100% !important; }
+}
+/* 会社概要：幅が狭いときは項目名の下に内容を置く */
+@media (max-width: 400px) {
+  #company .flex:has(> .company-dt) { flex-direction: column; gap: 0.2rem; }
+  #company .company-dt { width: auto; }
+}
+@media (max-width: 767px) {
+  #hero [data-hero-text] p { text-wrap: balance; word-break: auto-phrase; }
+  .sec-title, .t-box h3, .t-scene h3, .t-feature h3 { text-wrap: balance; word-break: auto-phrase; }
+}
+
+/* ━━ スマホ全般：細かい崩れの調整 ━━ */
+@media (max-width: 767px) {
+  /* 立場別タブ：横に並べると端が切れるため、縦に並べて全部見せる */
+  .aud-tabs { flex-direction: column; overflow: visible; border-bottom: 0; gap: 0.5rem; }
+  .aud-tab { width: 100%; border: 1px solid rgba(8,61,95,0.2); border-radius: 4px; padding: 0.8rem 1rem; background: rgba(255,255,255,0.6); white-space: normal; }
+  .aud-tab[aria-selected="true"] { background: var(--sky-deep); color: #fff; border-color: var(--sky-deep); }
+  .aud-tab::after { display: none; }
+  /* 電話番号は途中で折り返さない */
+  .tel-button-num, .contact-tel-num, .biz-card-tel, .footer-tel, .aud-panel a b, [class*="font-serif-en"][class*="text-[1.8rem]"], [class*="font-serif-en"][class*="text-[2rem]"] { white-space: nowrap; }
+  .biz-card-title { letter-spacing: 0.04em; word-break: auto-phrase; }
+  svg.t-hero-route { overflow: visible; margin-bottom: 0.9rem; }
+  svg.t-hero-route text { font-size: 25px; transform: translateY(14px); }
+  .fs-row { gap: 0.6rem; }
+  .fs-row dd { white-space: nowrap; flex-shrink: 0; }
+  .fs-row dt { min-width: 0; }
+}
+
+/* 採用情報：項目名の下に内容を置く */
+@media (max-width: 400px) {
+  dl.space-y-4 > .flex { flex-direction: column; gap: 0.15rem; }
+}
+
+@media (max-width: 340px) {
+  .sec-eyebrow, [class*="tracking-[0.4em]"], [class*="tracking-[0.3em]"] { letter-spacing: 0.12em; }
+  .sec-title, h2, h3 { letter-spacing: 0.04em; }
+  [class~="p-10"] { padding: 1.4rem; }
+  .tel-button-num, .contact-tel-num, .biz-card-tel, .footer-tel, .aud-panel a b, [class*="font-serif-en"][class*="text-[1.8rem]"], [class*="font-serif-en"][class*="text-[2rem]"] { font-size: 1.3rem; letter-spacing: 0; }
+  .tel-button { padding-left: 0.9rem; padding-right: 0.9rem; gap: 0.7rem; }
+  .contact-tel-card, .n-card { padding-left: 0.8rem; padding-right: 0.8rem; }
+  .biz-card-body { padding-left: 1.2rem; padding-right: 1.2rem; }
+  #scenes .grid { grid-template-columns: 1fr; }
+  [class*="grid-cols-[7rem_1fr]"] { grid-template-columns: 1fr !important; }
+  /* 料金表：内容と金額を縦に積む */
+  .price-table thead { display: none; }
+  .price-table, .price-table tbody, .price-table tr, .price-table td { display: block; width: 100%; }
+  .price-table tr { border-bottom: 1px solid rgba(46,106,78,0.15); padding: 0.6rem 0; }
+  .price-table td { border: 0; padding: 0.15rem 1rem; }
+  .price-table td.yen, .price-table td.free { text-align: right; }
+  .price-hero-num { font-size: 1.5rem; }
+  .ex-route > div { width: 100% !important; }
+  .ex-route .flex { font-size: 13px; }
+  .ex-route .flex b { font-size: 14px; }
+  .ex-route .flex span, .ex-route .flex b, .ex-total { white-space: nowrap; }
+  .ex-total { font-size: 1.2rem; }
+  .synergy-figure { flex-direction: column; gap: 0.6rem; }
+  .synergy-node { width: 132px; height: 132px; flex: none; }
+  .t-hero h1, main h1, h1 { letter-spacing: 0.02em; }
+  .kaigo-h1, h1.font-mincho { font-size: 1.75rem; }
+}
+/* 料金のめやす：枠より広がらないように */
+.fare-sim-body > *, .fs-field { min-width: 0; }
+.fs-select { max-width: 100%; }
+@media (max-width: 340px) {
+  .footer-tel, .tel-button-num, .contact-tel-num { font-size: 1.3rem !important; letter-spacing: 0 !important; }
+  .aud-panel { padding-left: 1rem; padding-right: 1rem; }
+  .aud-cta a { padding-left: 0.4rem; padding-right: 0.4rem; min-width: 0; }
+  .aud-panel a b { font-size: 1.15rem; }
+  .t-hero-title { font-size: 1.75rem; letter-spacing: 0.02em; }
+  .t-hero-copy { font-size: 1.05rem; letter-spacing: 0.02em; }
+  .t-box h3 { word-break: normal; overflow-wrap: anywhere; }
+  .fare-sim-form, .fare-sim-result { padding-left: 1rem; padding-right: 1rem; }
+  .fs-total { flex-wrap: wrap; }
+  .fs-total output, .fs-row dd { font-size: 1.15rem; }
+  .fare-sim-body { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 340px) {
+  .fare-sim-result .tel-button { width: 100%; padding: 0.8rem 0.6rem; gap: 0.5rem; }
+  .fare-sim-result .tel-button-num { font-size: 1.1rem !important; }
+}
